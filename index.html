@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="IMAGENES/logo1.ico">
+  <title>Matrícula CIBERTEC</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <canvas id="constelacion" aria-hidden="true"></canvas>
+
+  <header class="cabecera">
+    <img src="IMAGENES/logo1.png" alt="Escudo de CIBERTEC" class="logo logo-escudo">
+    <h1>FORMULARIO DE MATRÍCULA CIBERTEC</h1>
+    <img src="IMAGENES/logo2.png" alt="CIBERTEC" class="logo logo-nombre">
+  </header>
+
+  <main>
+    <form id="formulario" novalidate onsubmit="return false;">
+
+      <!-- 2. DATOS PERSONALES -->
+      <fieldset class="bloque">
+        <legend>DATOS PERSONALES</legend>
+        <div class="dos-columnas">
+          <div class="campo">
+            <label for="nombre"><b>Nombre</b></label>
+            <input type="text" id="nombre" title="Escriba su nombre (campo obligatorio)" placeholder="Ingrese su nombre">
+          </div>
+          <div class="campo">
+            <label for="paterno"><b>Apellido Paterno</b></label>
+            <input type="text" id="paterno" title="Escriba su apellido paterno (campo obligatorio)" placeholder="Ingrese su apellido paterno">
+          </div>
+          <div class="campo">
+            <label for="materno"><b>Apellido Materno</b></label>
+            <input type="text" id="materno" title="Escriba su apellido materno (campo obligatorio)" placeholder="Ingrese su apellido materno">
+          </div>
+          <div class="campo">
+            <label for="edad"><b>Edad</b></label>
+            <input type="number" id="edad" min="16" max="99" title="Solo se permite una edad igual o mayor a 16 años" placeholder="Ingrese su edad">
+          </div>
+          <div class="campo">
+            <label for="celular"><b>Teléfono Celular</b></label>
+            <input type="text" id="celular" inputmode="numeric" maxlength="9" title="9 dígitos, debe empezar con 9" placeholder="Ingrese su número de celular">
+          </div>
+          <div class="campo">
+            <label for="fijo"><b>Teléfono Fijo</b></label>
+            <input type="text" id="fijo" inputmode="numeric" maxlength="6" title="6 dígitos, no puede empezar con 1" placeholder="Ingrese su teléfono fijo">
+          </div>
+          <div class="campo">
+            <label for="dni"><b>DNI</b></label>
+            <input type="text" id="dni" inputmode="numeric" maxlength="8" title="Exactamente 8 dígitos numéricos" placeholder="Ingrese su DNI">
+          </div>
+          <div class="campo">
+            <label for="correo"><b>Correo Electrónico</b></label>
+            <input type="text" id="correo" title="Debe contener el símbolo @" placeholder="Ingrese su correo electrónico">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 3. CARRERA A MATRICULARSE -->
+      <fieldset class="bloque">
+        <legend>CARRERA A MATRICULARSE (ELIGE UNA)</legend>
+        <div class="rejilla">
+          <label class="opcion"><input type="radio" name="carrera" value="32" title="Computación e Informática, S/ 32 por crédito"><span><b class="nom">Computación e Informática</b><small>Crédito: S/ 32</small></span></label>
+          <label class="opcion"><input type="radio" name="carrera" value="28" title="Diseño Gráfico, S/ 28 por crédito"><span><b class="nom">Diseño Gráfico</b><small>Crédito: S/ 28</small></span></label>
+          <label class="opcion"><input type="radio" name="carrera" value="25" title="Administración, S/ 25 por crédito"><span><b class="nom">Administración</b><small>Crédito: S/ 25</small></span></label>
+          <label class="opcion"><input type="radio" name="carrera" value="22" title="Contabilidad, S/ 22 por crédito"><span><b class="nom">Contabilidad</b><small>Crédito: S/ 22</small></span></label>
+          <label class="opcion"><input type="radio" name="carrera" value="35" title="Redes y Comunicaciones, S/ 35 por crédito"><span><b class="nom">Redes y Comunicaciones</b><small>Crédito: S/ 35</small></span></label>
+          <label class="opcion"><input type="radio" name="carrera" value="24" title="Marketing, S/ 24 por crédito"><span><b class="nom">Marketing</b><small>Crédito: S/ 24</small></span></label>
+          <label class="opcion"><input type="radio" name="carrera" value="38" title="Ciberseguridad, S/ 38 por crédito"><span><b class="nom">Ciberseguridad</b><small>Crédito: S/ 38</small></span></label>
+          <label class="opcion"><input type="radio" name="carrera" value="34" title="Desarrollo de Software, S/ 34 por crédito"><span><b class="nom">Desarrollo de Software</b><small>Crédito: S/ 34</small></span></label>
+          <label class="opcion"><input type="radio" name="carrera" value="26" title="Gestión Logística, S/ 26 por crédito"><span><b class="nom">Gestión Logística</b><small>Crédito: S/ 26</small></span></label>
+        </div>
+        <div class="acciones">
+          <button type="button" id="limpiarCarrera" class="btn">Limpiar</button>
+        </div>
+      </fieldset>
+
+      <!-- 4. CURSOS CICLO 1 -->
+      <fieldset class="bloque" id="ciclo1">
+        <legend>CURSOS 1 CICLO</legend>
+        <div class="fila-costo">
+          <b>Costo de cada crédito:</b>
+          <input type="text" id="creditoC1" class="corto" readonly title="Costo del crédito de la carrera elegida" value="S/. 0.00">
+          <small>Costo = créditos x costo del crédito de la carrera</small>
+        </div>
+        <div class="rejilla">
+          <label class="opcion con-imagen"><input type="checkbox" name="c1" value="3" title="HTML, 3 créditos"><span><b class="nom">HTML</b> (3 créditos)</span><img class="vista-previa" src="IMAGENES/html.jpg" alt="Curso de HTML"></label>
+          <label class="opcion"><input type="checkbox" name="c1" value="3" title="CSS, 3 créditos"><span><b class="nom">CSS</b> (3 créditos)</span></label>
+          <label class="opcion"><input type="checkbox" name="c1" value="4" title="JavaScript, 4 créditos"><span><b class="nom">JavaScript</b> (4 créditos)</span></label>
+          <label class="opcion"><input type="checkbox" name="c1" value="3" title="Matemática, 3 créditos"><span><b class="nom">Matemática</b> (3 créditos)</span></label>
+          <label class="opcion"><input type="checkbox" name="c1" value="2" title="Ética, 2 créditos"><span><b class="nom">Ética</b> (2 créditos)</span></label>
+          <label class="opcion"><input type="checkbox" name="c1" value="2" title="Inglés, 2 créditos"><span><b class="nom">Inglés</b> (2 créditos)</span></label>
+          <label class="opcion"><input type="checkbox" name="c1" value="2" title="Geometría, 2 créditos"><span><b class="nom">Geometría</b> (2 créditos)</span></label>
+          <label class="opcion"><input type="checkbox" name="c1" value="3" title="Trigonometría, 3 créditos"><span><b class="nom">Trigonometría</b> (3 créditos)</span></label>
+          <label class="opcion"><input type="checkbox" name="c1" value="4" title="Aritmética, 4 créditos"><span><b class="nom">Aritmética</b> (4 créditos)</span></label>
+        </div>
+        <div class="totales">
+          <label for="totalC1"><b>Total de Créditos:</b></label>
+          <input type="text" id="totalC1" class="corto" readonly title="Total de créditos del ciclo 1" value="0">
+          <label for="costoC1"><b>Costo del Ciclo 1:</b></label>
+          <input type="text" id="costoC1" class="corto" readonly title="Costo total del ciclo 1" value="S/. 0.00">
+        </div>
+        <div class="acciones">
+          <button type="button" id="limpiarC1" class="btn">Limpiar</button>
+        </div>
+      </fieldset>
+
+      <!-- 4. CURSOS CICLO 2 -->
+      <fieldset class="bloque" id="ciclo2">
+        <legend>CURSOS 2 CICLO</legend>
+        <div class="fila-costo">
+          <b>Costo de cada crédito:</b>
+          <input type="text" id="creditoC2" class="corto" readonly title="Costo del crédito de la carrera elegida" value="S/. 0.00">
+          <small>Costo = créditos x costo del crédito de la carrera</small>
+        </div>
+        <div class="rejilla">
+          <label class="opcion"><input type="checkbox" name="c2" value="2" title="Geografía, 2 créditos"><span><b class="nom">Geografía</b> (2 créditos)</span></label>
+          <label class="opcion"><input type="checkbox" name="c2" value="2" title="Historia, 2 créditos"><span><b class="nom">Historia</b> (2 créditos)</span></label>
+          <label class="opcion"><input type="checkbox" name="c2" value="3" title="Competencias, 3 créditos"><span><b class="nom">Competencias</b> (3 créditos)</span></label>
+          <label class="opcion"><input type="checkbox" name="c2" value="3" title="Lógica, 3 créditos"><span><b class="nom">Lógica</b> (3 créditos)</span></label>
+          <label class="opcion"><input type="checkbox" name="c2" value="3" title="Razonamiento, 3 créditos"><span><b class="nom">Razonamiento</b> (3 créditos)</span></label>
+          <label class="opcion"><input type="checkbox" name="c2" value="4" title="Servidores, 4 créditos"><span><b class="nom">Servidores</b> (4 créditos)</span></label>
+          <label class="opcion"><input type="checkbox" name="c2" value="4" title="Algoritmos, 4 créditos"><span><b class="nom">Algoritmos</b> (4 créditos)</span></label>
+          <label class="opcion"><input type="checkbox" name="c2" value="4" title="Base de Datos, 4 créditos"><span><b class="nom">Base de Datos</b> (4 créditos)</span></label>
+          <label class="opcion"><input type="checkbox" name="c2" value="2" title="Comunicación, 2 créditos"><span><b class="nom">Comunicación</b> (2 créditos)</span></label>
+        </div>
+        <div class="totales">
+          <label for="totalC2"><b>Total de Créditos:</b></label>
+          <input type="text" id="totalC2" class="corto" readonly title="Total de créditos del ciclo 2" value="0">
+          <label for="costoC2"><b>Costo del Ciclo 2:</b></label>
+          <input type="text" id="costoC2" class="corto" readonly title="Costo total del ciclo 2" value="S/. 0.00">
+        </div>
+        <div class="acciones">
+          <button type="button" id="limpiarC2" class="btn">Limpiar</button>
+        </div>
+      </fieldset>
+
+      <!-- 5. TOTAL A PAGAR -->
+      <fieldset class="bloque" id="resumenTotal">
+        <legend>TOTAL A PAGAR (CICLO 1 + CICLO 2)</legend>
+        <div class="totales">
+          <label for="totalGeneral"><b>Total de Créditos:</b></label>
+          <input type="text" id="totalGeneral" class="corto" readonly title="Créditos del ciclo 1 más ciclo 2" value="0">
+          <label for="pagoTotal"><b>Total a Pagar:</b></label>
+          <input type="text" id="pagoTotal" class="corto" readonly title="Monto del ciclo 1 más ciclo 2" value="S/. 0.00">
+        </div>
+        <div class="detalle">
+          <b>Detalle de cursos matriculados:</b>
+          <ul id="detalleCursos"><li>Aún no has seleccionado cursos.</li></ul>
+        </div>
+        <div class="acciones">
+          <button type="button" id="mostrarTodo" class="btn">Mostrar todo</button>
+          <button type="button" id="btnPdf" class="btn">PDF</button>
+          <button type="button" id="limpiarTodo" class="btn">Limpiar todo</button>
+        </div>
+        <div id="vistaCompleta" class="vista" hidden></div>
+      </fieldset>
+
+      <button type="button" id="matricularme" class="btn-matricula">MATRICULARME</button>
+
+    </form>
+  </main>
+
+  <script src="constelaciones.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

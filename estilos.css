@@ -1,0 +1,228 @@
+* { box-sizing: border-box; }
+
+/* Colores tomados del logo de CIBERTEC: azul #014769 y blanco */
+:root {
+  --azul-oscuro: #002f47;
+  --azul: #014769;
+  --azul-claro: #0b6a98;
+  --blanco: #ffffff;
+  --hielo: #e4f0f7;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--azul);
+  background: linear-gradient(160deg, #00131f 0%, #002238 50%, #003c5c 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Fondo animado de constelaciones */
+#constelacion {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.cabecera, main { position: relative; z-index: 1; }
+
+/* ===== Cabecera ===== */
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background: linear-gradient(90deg, var(--azul-oscuro), var(--azul) 50%, var(--azul-oscuro));
+  border-bottom: 5px solid;
+  border-image: linear-gradient(90deg, #ffffff, #9cc7de, #ffffff) 1;
+}
+.cabecera h1 {
+  margin: 0;
+  flex: 1;
+  text-align: center;
+  color: var(--blanco);
+  font-size: clamp(1.1rem, 3vw, 2rem);
+  letter-spacing: 1px;
+}
+.logo { width: auto; object-fit: contain; }
+.logo-escudo { height: 84px; }
+.logo-nombre { height: 84px; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; }
+
+/* ===== Bloques ===== */
+.bloque {
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  color: var(--blanco);
+  background: linear-gradient(135deg, var(--azul-oscuro), var(--azul) 55%, var(--azul-claro));
+  border: 2px solid;
+  border-image: linear-gradient(135deg, #ffffff, #9cc7de 60%, #ffffff) 1;
+  box-shadow: 0 4px 14px rgba(0, 47, 71, .3);
+}
+.bloque legend {
+  padding: 4px 14px;
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--azul);
+  background: linear-gradient(90deg, #ffffff, var(--hielo));
+  border: 1px solid #9cc7de;
+}
+
+/* ===== Datos personales ===== */
+.dos-columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 28px;
+}
+.campo { display: flex; flex-direction: column; gap: 4px; }
+.campo label { font-size: .95rem; }
+
+input[type="text"], input[type="number"] {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: .95rem;
+  color: var(--azul-oscuro);
+  background: linear-gradient(180deg, #ffffff, var(--hielo));
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+}
+input[type="text"]:focus, input[type="number"]:focus {
+  outline: 3px solid #9cc7de;
+  border-color: #9cc7de;
+}
+input[readonly] {
+  font-weight: 700;
+  text-align: center;
+  background: linear-gradient(180deg, #ffffff, #cfe3ef);
+}
+
+/* ===== Opciones circulares (radio y checkbox) ===== */
+input[type="radio"], input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-claro));
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+}
+input[type="radio"]::before, input[type="checkbox"]::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffffff, #bcdcec);
+  transform: scale(0);
+  transition: transform .12s ease-in-out;
+}
+input[type="radio"]:checked::before, input[type="checkbox"]:checked::before { transform: scale(1); }
+input[type="radio"]:focus-visible, input[type="checkbox"]:focus-visible {
+  outline: 3px solid #9cc7de;
+  outline-offset: 2px;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid rgba(255, 255, 255, .6);
+}
+.opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, .4);
+  cursor: pointer;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0));
+}
+.opcion:hover { background: linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .05)); }
+.opcion small { display: block; font-size: .8rem; }
+
+/* ===== Totales y botones ===== */
+.fila-costo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+.fila-costo small { font-size: .8rem; }
+.totales { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 14px 0 6px; }
+input.corto { width: 140px; }
+
+.acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.btn {
+  padding: 8px 20px;
+  font-weight: 700;
+  font-size: .9rem;
+  color: var(--azul);
+  background: linear-gradient(180deg, #ffffff, #cfe3ef);
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn:hover { background: linear-gradient(180deg, #ffffff, #a9d0e5); }
+.btn:focus-visible, .btn-matricula:focus-visible { outline: 3px solid #9cc7de; outline-offset: 2px; }
+
+.btn-matricula {
+  width: 100%;
+  padding: 16px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--azul-oscuro), var(--azul) 55%, var(--azul-claro));
+  border: 3px solid;
+  border-image: linear-gradient(90deg, #ffffff, #9cc7de, #ffffff) 1;
+  cursor: pointer;
+}
+.btn-matricula:hover { filter: brightness(1.2); }
+
+/* ===== Detalle y vista completa ===== */
+.detalle { margin-top: 10px; }
+.detalle ul { margin: 6px 0 0; padding-left: 22px; }
+.vista {
+  margin-top: 14px;
+  padding: 12px 16px;
+  color: var(--azul-oscuro);
+  background: linear-gradient(180deg, #ffffff, var(--hielo));
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+}
+.vista h3 { margin: 10px 0 4px; font-size: 1rem; }
+.vista p, .vista ul { margin: 2px 0; }
+
+/* ===== Móvil ===== */
+@media (max-width: 760px) {
+  .dos-columnas { grid-template-columns: 1fr; }
+  .rejilla { grid-template-columns: 1fr; }
+  .cabecera { flex-direction: column; text-align: center; }
+  .logo-escudo, .logo-nombre { height: 64px; }
+}
+
+/* ===== Impresión (para guardar como PDF) ===== */
+@media print {
+  body { background: #fff; }
+  #constelacion { display: none; }
+  .acciones, .btn-matricula { display: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+.con-imagen { position: relative; }
+.vista-previa {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 12px;
+  z-index: 30;
+  width: 280px;
+  max-width: 80vw;
+  border: 3px solid #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .45);
+  pointer-events: none;
+}
+.con-imagen:hover .vista-previa { display: block; }
